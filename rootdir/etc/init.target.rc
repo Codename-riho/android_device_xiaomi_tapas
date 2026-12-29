@@ -41,13 +41,6 @@ on early-init
     setprop ro.soc.model ${ro.vendor.qti.soc_model}
 
 on init
-     # Setup permission for Power HAL
-    chown system system /dev/stune/top-app/schedtune.boost
-    chown system system /dev/cpu_dma_latency
-
-    chmod 0664 /dev/stune/top-app/schedtune.boost
-    chmod 0664 /dev/cpu_dma_latency
-
     write /dev/stune/foreground/schedtune.sched_boost_no_override 1
     write /dev/stune/top-app/schedtune.sched_boost_no_override 1
     write /dev/stune/schedtune.colocate 0
@@ -177,12 +170,9 @@ on boot
 	chown system system /sys/class/touch/touch_dev/palm_sensor
 	chmod 0664 /sys/class/touch/touch_dev/palm_sensor
 
-    # Enable FTS tap to wake
-    write /sys/devices/platform/soc/4ac0000.qcom,qupv3_0_geni_se/4a88000.i2c/i2c-1/1-0038/fts_gesture_mode 1
-
     # DT2W
     chown system system /proc/tp_gesture
-    chmod 0664 /proc/tp_gesture
+    chmod 0644 /proc/tp_gesture
 
 #USB controller configuration
     setprop vendor.usb.rndis.func.name "gsi"
@@ -322,9 +312,6 @@ on property:persist.sys.cota.carrier=OR
 on property:persist.ro.ril.oem.btmac=*
   setprop ro.ril.oem.btmac ${persist.ro.ril.oem.btmac}
 
-    # Enable PowerHAL hint processing
-    setprop vendor.powerhal.init 1
-
 # Sync attribute volume between system and vendor
 on property:sys.volume.stream.music.device.speaker=*
     setprop vendor.volume.stream.music.device.speaker ${sys.volume.stream.music.device.speaker}
@@ -343,9 +330,3 @@ on property:sys.volume.stream.music.device.bluetooth=*
 
 on property:sys.volume.stream.bluetoothsco=*
     setprop vendor.volume.stream.bluetoothsco ${sys.volume.stream.bluetoothsco}
-
-# Allow system to manipulate KProfiles modes and parameters
-    chown system system /sys/module/kprofiles/parameters/auto_kprofiles
-    chmod 0660 /sys/module/kprofiles/parameters/auto_kp
-    chown system system /sys/kernel/kprofiles/kp_mode
-    chmod 0660 /sys/kernel/kprofiles/kp_mode
