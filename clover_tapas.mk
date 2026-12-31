@@ -13,8 +13,7 @@ $(call inherit-product, device/xiaomi/tapas/device.mk)
 # Inherit some common Lineage stuff.
 $(call inherit-product, vendor/clover/config/common_full_phone.mk)
 
-CLOVER_MAINTAINER := Belowzeroiq
-WITH_GMS := true
+CLOVER_MAINTAINER := Cryo-Dev
 
 # Include our private certificate
 -include vendor/lineage-priv/keys/keys.mk
