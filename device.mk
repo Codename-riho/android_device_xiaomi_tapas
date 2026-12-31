@@ -627,3 +627,6 @@ $(call inherit-product-if-exists, device/xiaomi/tapas-miuicamera/device.mk)
 
 # Inherit from the proprietary files makefile.
 $(call inherit-product, vendor/xiaomi/tapas/tapas-vendor.mk)
+
+# KProfiles (ditambahkan oleh build_roms.sh)
+PRODUCT_PACKAGES += KProfiles
