@@ -192,4 +192,18 @@ int gpt_utils_get_partition_map(std::vector<std::string>& partition_list,
 #ifdef __cplusplus
 }
 #endif
+
+#ifndef PTN_XBL_AC_CFG
+#define PTN_XBL_AC_CFG          "xbl_ac_cfg"
+#endif
+#ifndef PTN_TME_CFG
+#define PTN_TME_CFG             "tme_cfg"
+#endif
+#ifndef PTN_TME_FW
+#define PTN_TME_FW              "tme_fw"
+#endif
+#ifndef PTN_TME_SEQ_PATCH
+#define PTN_TME_SEQ_PATCH       "tme_seq_patch"
+#endif
+
 #endif /* __GPT_UTILS_H__ */
