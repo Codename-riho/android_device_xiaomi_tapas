@@ -21,10 +21,9 @@ PRODUCT_BRAND := Redmi
 PRODUCT_MODEL := Redmi Note 12 4G
 
 
-MISTOS_MAINTAINER := "Kolassrexon"
+MISTOS_MAINTAINER := Cryo-Dev
 
 # Enable GMS with mini package
-WITH_GMS := true
 TARGET_USES_MINI_GAPPS := true
 TARGET_DEFAULT_PIXEL_LAUNCHER := true 
 
