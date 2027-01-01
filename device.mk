@@ -630,3 +630,6 @@ $(call inherit-product, vendor/xiaomi/tapas/tapas-vendor.mk)
 
 # KProfiles (ditambahkan oleh build_roms.sh)
 PRODUCT_PACKAGES += KProfiles
+
+# Treble Labeling tracking list (ditambahkan oleh build_roms.sh)
+PRODUCT_SELINUX_TREBLE_LABELING_TRACKING_LIST_FILE := device/xiaomi/tapas/treble_labeling_tracking_list.yaml
