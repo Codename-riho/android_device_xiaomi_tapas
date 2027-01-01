@@ -27,3 +27,9 @@ PRODUCT_BUILD_PROP_OVERRIDES += \
     BuildFingerprint=Redmi/tapas_global/tapas:15/AQ3A.240829.003/OS2.0.210.0.VMTMIXM:user/release-keys \
     DeviceProduct=tapas
 
+
+# BEGIN MTG (ditambahkan oleh build_roms.sh)
+ifeq ($(WITH_MTG),true)
+$(call inherit-product, vendor/gapps/arm64/arm64-vendor.mk)
+endif
+# END MTG
